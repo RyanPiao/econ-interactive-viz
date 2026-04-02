@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Econ 5200/3916 — Interactive ML Visualizations</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: Arial, sans-serif; background: #f9f9f9; color: #1a1c1c; }
+        .header { background: linear-gradient(135deg, #1a1c1c 0%, #2d2d2d 100%); color: white; padding: 2rem; text-align: center; }
+        .header h1 { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .header p { color: #c4c7c7; font-size: 0.95rem; }
+        .container { max-width: 900px; margin: 2rem auto; padding: 0 1.5rem; }
+        .card { background: white; border: 1px solid #e2e2e2; border-radius: 8px; padding: 1.5rem; margin-bottom: 1.2rem; transition: box-shadow 0.2s; }
+        .card:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .card h3 { font-size: 1.15rem; margin-bottom: 0.4rem; }
+        .card h3 a { color: #1357c9; text-decoration: none; }
+        .card h3 a:hover { text-decoration: underline; }
+        .card p { color: #444748; font-size: 0.9rem; line-height: 1.5; }
+        .tag { display: inline-block; font-size: 0.75rem; padding: 2px 8px; border-radius: 4px; margin-right: 0.4rem; margin-top: 0.5rem; }
+        .tag-tree { background: #dcfce7; color: #166534; }
+        .tag-regression { background: #dbeafe; color: #1e40af; }
+        .tag-classify { background: #fce7f3; color: #9d174d; }
+        .tag-3d { background: #fef3c7; color: #92400e; }
+        .section-title { font-size: 1.1rem; color: #444748; margin: 2rem 0 1rem; border-bottom: 1px solid #e2e2e2; padding-bottom: 0.5rem; }
+        .footer { text-align: center; color: #747878; font-size: 0.8rem; padding: 2rem; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Interactive ML Visualizations</h1>
+        <p>Econ 5200 / 3916 — Lectures 12–21: Predictive Modeling &amp; Machine Learning</p>
+    </div>
+
+    <div class="container">
+        <p class="section-title">Lecture 19: Tree-Based Models &amp; Random Forests</p>
+
+        <div class="card">
+            <h3><a href="tree_splits.html">Decision Tree: Splitting Feature Space (3D)</a></h3>
+            <p>Interactive 3D scatter plot of loan applicants. Drag the <b>depth slider</b> to see how a decision tree recursively partitions the space into rectangular regions. Rotate, zoom, and hover on points.</p>
+            <span class="tag tag-tree">Trees</span>
+            <span class="tag tag-3d">3D Interactive</span>
+        </div>
+
+        <div class="card">
+            <h3><a href="forest_avg.html">Random Forest: Variance Reduction (3D Surface)</a></h3>
+            <p>Watch the prediction surface smooth out as you increase the number of trees. Gold = true function, blue = ensemble prediction. Drag the <b>B slider</b> from 1 to 100 trees.</p>
+            <span class="tag tag-tree">Random Forest</span>
+            <span class="tag tag-3d">3D Surface</span>
+        </div>
+
+        <p class="section-title">More Visualizations (Coming Soon)</p>
+
+        <div class="card">
+            <h3>Bias-Variance Tradeoff (3D Surface)</h3>
+            <p>3D surface showing how test MSE decomposes into bias&sup2; and variance across tree depth and training set size.</p>
+            <span class="tag tag-regression">Bias-Variance</span>
+            <span class="tag tag-3d">3D Surface</span>
+        </div>
+
+        <div class="card">
+            <h3>LASSO vs Ridge Regularization Path</h3>
+            <p>Watch coefficients shrink as regularization increases. Toggle between LASSO (coefficients hit zero) and Ridge (never zero).</p>
+            <span class="tag tag-regression">Regularization</span>
+        </div>
+
+        <div class="card">
+            <h3>ROC Curve with Threshold Slider</h3>
+            <p>Drag a threshold slider and watch TPR/FPR change in real time. See the confusion matrix update at each threshold.</p>
+            <span class="tag tag-classify">Classification</span>
+        </div>
+
+        <div class="card">
+            <h3>SHAP Feature Attribution</h3>
+            <p>Waterfall plot showing how each feature pushes a prediction toward or away from default. Select different observations.</p>
+            <span class="tag tag-tree">SHAP</span>
+        </div>
+    </div>
+
+    <div class="footer">
+        <p>Built with Plotly &amp; Streamlit | <a href="https://github.com/RyanPiao/econ-interactive-viz" style="color: #1357c9;">GitHub</a></p>
+    </div>
+</body>
+</html>
